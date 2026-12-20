@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ATMOSYN – AI Weather Intelligence</title>
+<meta name="claude:search" content="ATMOSYN is a weather prediction site. Enter ten atmospheric readings and a machine learning model predicts Sunny, Rainy, Cloudy or Snowy, with probabilities. The whole page changes sky, particles and colour to match the prediction.">
+<link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-weather="idle">
+<div class="sky" aria-hidden="true">
+  <div class="sun"></div>
+  <div class="clouds"><i></i><i></i><i></i><i></i></div>
+  <canvas id="fx"></canvas>
+</div>
+
+<header class="nav">
+  <a class="brand" href="#top">ATMOSYN</a>
+  <button class="burger" id="burger" aria-label="Menu" aria-expanded="false"><span></span><span></span></button>
+  <nav id="menu">
+    <a href="#predict">Predict</a><a href="#intel">Intelligence</a><a href="#history">History</a><a href="#about">About</a>
+  </nav>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <h1>Predict the sky.<br>Experience the atmosphere.</h1>
+    <p>Ten readings go in. A trained random forest tells you whether it will be sunny, rainy, cloudy or snowy, and the whole page becomes that weather.</p>
+    <a class="btn primary" href="#predict" id="start">Start predicting</a>
+  </section>
+
+  <section id="predict" class="wrap reveal">
+    <div class="sec-head">
+      <h2>Weather input dashboard</h2>
+      <label class="api">API address
+        <input id="apiUrl" type="url" value="http://127.0.0.1:8000" spellcheck="false">
+      </label>
+    </div>
+    <div class="split">
+      <form id="form" class="panel" novalidate>
+        <div id="fields" class="grid"></div>
+        <div class="actions">
+          <button type="button" class="btn ghost" id="reset">Reset</button>
+          <button type="submit" class="btn primary" id="predictBtn">Predict weather</button>
+        </div>
+      </form>
+
+      <aside class="panel result" id="result" aria-live="polite">
+        <div class="empty" id="empty">
+          <h3>No prediction yet</h3>
+          <p>Adjust the readings and choose “Predict weather”. The model’s answer appears here.</p>
+        </div>
+        <div class="loading" id="loading" hidden>
+          <div class="orb"><i></i><i></i><i></i></div>
+          <p id="loadText">Sending readings…</p>
+        </div>
+        <div class="error" id="error" hidden>
+          <h3>Prediction failed</h3>
+          <p id="errorText"></p>
+        </div>
+        <div class="done" id="done" hidden>
+          <div class="illu" id="illu"></div>
+          <p class="kicker">Predicted weather</p>
+          <h3 class="big" id="label"></h3>
+          <p class="conf"><b id="confNum"></b> confidence</p>
+          <p id="summary" class="summary"></p>
+          <div id="bars" class="bars"></div>
+          <div id="chips" class="chips"></div>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <section id="intel" class="wrap reveal">
+    <h2>Weather intelligence</h2>
+    <p class="lead">A plain-language reading of the values currently in the form. These labels describe your inputs; they are not predictions.</p>
+    <div id="intelCards" class="cards"></div>
+  </section>
+
+  <section id="history" class="wrap reveal">
+    <div class="sec-head"><h2>Prediction history</h2><button class="btn ghost" id="clearHist">Clear history</button></div>
+    <div id="histList" class="hist"></div>
+  </section>
+
+  <section id="about" class="wrap reveal">
+    <h2>About the project</h2>
+    <p class="lead">ATMOSYN is a front end for a FastAPI service. Every prediction is a real call to <code>POST /predict</code>; nothing is calculated in the browser.</p>
+  </section>
+</main>
+
+<footer><span>ATMOSYN – AI Weather Intelligence</span><span>Predict the Sky. Experience the Atmosphere.</span></footer>
+<script src="script.js"></script>
+</body>
+</html>
